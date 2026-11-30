@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<!-- SuperNova Engine 0.0.1 -->
+	<app title="SuperNova Engine" file="SuperNovaEngine" main="Main" version="0.0.1" company="SuperNova" packageName="com.supernova.engine" package="com.supernova.engine" />
+	<app preloader="flixel.system.FlxPreloader" />
+	<set name="SWF_VERSION" value="11.8" />
+
+	<window width="1280" height="720" fps="60" background="#000000" hardware="true" vsync="false" />
+	<window if="mobile" orientation="landscape" fullscreen="true" resizable="false" />
+
+	<config:android minimum-sdk-version="21" target-sdk-version="29" if="android" />
+	<android permission="android.permission.READ_EXTERNAL_STORAGE" if="android" />
+	<android permission="android.permission.WRITE_EXTERNAL_STORAGE" if="android" />
+
+	<set name="BUILD_DIR" value="export" />
+	<source path="source" />
+	<assets path="assets" />
+
+	<haxelib name="lime" />
+	<haxelib name="openfl" />
+	<haxelib name="flixel" />
+	<haxelib name="extension-androidtools" if="android" />
+
+	<haxedef name="FLX_NO_DEBUG" unless="debug" />
+	<haxedef name="NAPE_RELEASE_BUILD" unless="debug" />
+</project>

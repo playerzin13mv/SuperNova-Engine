@@ -1,0 +1,62 @@
+name: Build Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.3.7
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar plataformas do SDK
+        run: sdkmanager "platforms;android-29" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Instalar Android NDK
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r21e
+
+      - name: Instalar bibliotecas Haxe
+        run: |
+          haxelib install lime --quiet
+          haxelib install openfl --quiet
+          haxelib install flixel --quiet
+          haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools --quiet
+          haxelib list
+
+      - name: Configurar Lime para Android
+        run: |
+          haxelib run lime setup -alias -y
+          haxelib run lime config ANDROID_SDK "$ANDROID_HOME"
+          haxelib run lime config ANDROID_NDK_ROOT "${{ steps.ndk.outputs.ndk-path }}"
+          haxelib run lime config JAVA_HOME "$JAVA_HOME"
+          haxelib run lime config ANDROID_SETUP true
+
+      - name: Compilar APK
+        run: haxelib run lime build android -final
+
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuperNova-Engine-APK
+          path: export/**/*.apk
+          if-no-files-found: error
