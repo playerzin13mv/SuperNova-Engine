@@ -8,7 +8,7 @@
 	<window width="1280" height="720" fps="60" background="#000000" hardware="true" vsync="false" />
 	<window if="mobile" orientation="landscape" fullscreen="true" resizable="false" />
 
-	<config:android minimum-sdk-version="21" target-sdk-version="29" if="android" />
+	<config:android minimum-sdk-version="21" target-sdk-version="34" if="android" />
 	<android permission="android.permission.READ_EXTERNAL_STORAGE" if="android" />
 	<android permission="android.permission.WRITE_EXTERNAL_STORAGE" if="android" />
 

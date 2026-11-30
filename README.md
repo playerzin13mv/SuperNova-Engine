@@ -35,6 +35,7 @@ O nome da pasta fica em uma constante (Constants.hx), fácil de mudar.
 
     Project.xml              configuração do OpenFL/Lime
     setup-github.sh          cria o repositório no GitHub (Termux)
+    build.sh                 envia, acompanha o build e salva o log de erro (Termux)
     source/Main.hx           ponto de entrada
     source/supernova/
       Constants.hx           nome, versão, pastas
