@@ -3,7 +3,7 @@ package supernova.mobile;
 import haxe.io.Path;
 import sys.FileSystem;
 #if android
-import extension.androidtools.Environment;
+import extension.androidtools.os.Environment;
 import extension.androidtools.Permissions;
 #end
 
