@@ -42,10 +42,10 @@ class InitState extends FlxState
 		refresh();
 
 		// Quando o jogador volta da tela de configurações, confere de novo.
-		FlxG.signals.focusGained.add(onFocus);
+		FlxG.signals.focusGained.add(onAppFocus);
 	}
 
-	function onFocus():Void
+	function onAppFocus():Void
 	{
 		StorageUtil.init();
 		refresh();
@@ -81,7 +81,7 @@ class InitState extends FlxState
 
 	override public function destroy():Void
 	{
-		FlxG.signals.focusGained.remove(onFocus);
+		FlxG.signals.focusGained.remove(onAppFocus);
 		super.destroy();
 	}
 }
