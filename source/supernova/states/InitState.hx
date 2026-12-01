@@ -1,23 +1,25 @@
 package supernova.states;
 
 import flixel.FlxG;
-import flixel.FlxSprite;
 import flixel.FlxState;
 import flixel.text.FlxText;
-import flixel.util.FlxColor;
+import flixel.util.FlxTimer;
+import supernova.backend.Logger;
 import supernova.mobile.StorageUtil;
+import supernova.ui.TouchButton;
 
 class InitState extends FlxState
 {
 	var status:FlxText;
-	var button:FlxSprite;
-	var buttonText:FlxText;
+	var grantButton:TouchButton;
+	var continueButton:TouchButton;
+	var leaving:Bool = false;
 
 	override public function create():Void
 	{
 		super.create();
 
-		var title = new FlxText(0, 120, FlxG.width, Constants.ENGINE_NAME, 48);
+		var title = new FlxText(0, 60, FlxG.width, Constants.ENGINE_NAME, 48);
 		title.alignment = CENTER;
 		add(title);
 
@@ -29,16 +31,15 @@ class InitState extends FlxState
 		status.alignment = CENTER;
 		add(status);
 
-		button = new FlxSprite(0, 0).makeGraphic(640, 80, 0xFF3B6FE0);
-		button.screenCenter(X);
-		button.y = 520;
-		add(button);
+		grantButton = new TouchButton((FlxG.width - 640) / 2, 450, 640, 80, "Conceder acesso a todos os arquivos", () -> StorageUtil.requestAllFilesAccess());
+		add(grantButton);
 
-		buttonText = new FlxText(button.x, button.y + 22, button.width, "Conceder acesso a todos os arquivos", 22);
-		buttonText.alignment = CENTER;
-		add(buttonText);
+		continueButton = new TouchButton((FlxG.width - 640) / 2, 560, 640, 80, "Continuar", goToMenu, 0xFF2E8B57);
+		add(continueButton);
 
 		StorageUtil.init();
+		Logger.init();
+		Logger.info("InitState aberto");
 		refresh();
 
 		// Quando o jogador volta da tela de configurações, confere de novo.
@@ -48,6 +49,7 @@ class InitState extends FlxState
 	function onAppFocus():Void
 	{
 		StorageUtil.init();
+		Logger.init();
 		refresh();
 	}
 
@@ -66,17 +68,20 @@ class InitState extends FlxState
 			status.text = "Não consegui criar a pasta.\nErro: " + StorageUtil.lastError;
 		}
 
-		var showButton = !StorageUtil.inMainStorage;
-		button.visible = showButton;
-		buttonText.visible = showButton;
+		grantButton.visible = !StorageUtil.inMainStorage;
+
+		// Tudo certo: entra no menu sozinho.
+		if (StorageUtil.inMainStorage && !leaving)
+		{
+			leaving = true;
+			new FlxTimer().start(1.5, _ -> goToMenu());
+		}
 	}
 
-	override public function update(elapsed:Float):Void
+	function goToMenu():Void
 	{
-		super.update(elapsed);
-
-		if (button.visible && FlxG.mouse.justPressed && FlxG.mouse.overlaps(button))
-			StorageUtil.requestAllFilesAccess();
+		leaving = true;
+		FlxG.switchState(() -> new MainMenuState());
 	}
 
 	override public function destroy():Void

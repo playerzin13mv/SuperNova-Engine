@@ -42,6 +42,7 @@ O nome da pasta fica em uma constante (Constants.hx), fácil de mudar.
       backend/               Paths, Save, Logger, AudioMode
       states/                telas (InitState, MenuState...)
       mobile/                StorageUtil, controles de toque
+      ui/                    TouchButton e outros componentes
       compat/                camadas de compatibilidade
         vslice/
         psych/
