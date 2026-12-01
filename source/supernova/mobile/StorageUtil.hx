@@ -1,82 +1,115 @@
 package supernova.mobile;
 
 import haxe.io.Path;
-import lime.system.System;
 import sys.FileSystem;
 #if android
-import extension.androidtools.os.Environment;
 import extension.androidtools.Permissions;
+import extension.androidtools.Settings;
+import extension.androidtools.os.Environment;
 #end
 
+/**
+ * Cuida da pasta da engine.
+ *
+ * Ordem de preferência no Android:
+ *  1. Armazenamento principal: /storage/emulated/0/<pasta>   (precisa de "Acesso a todos os arquivos")
+ *  2. Pasta de mídia do app:   /storage/emulated/0/Android/media/<pacote>/<pasta>   (sem permissão)
+ */
 class StorageUtil
 {
 	/** Pasta raiz realmente usada (depois do init). */
 	public static var root(default, null):String = "";
 
-	/** true se a pasta foi criada em um local acessível (armazenamento do aparelho). */
-	public static var usingFallback(default, null):Bool = false;
-
-	/** true se tudo foi criado sem erro. */
+	/** true se a pasta foi criada em algum lugar. */
 	public static var ok(default, null):Bool = false;
+
+	/** true se está no armazenamento principal (melhor caso). */
+	public static var inMainStorage(default, null):Bool = false;
 
 	/** Último erro, se houver. */
 	public static var lastError(default, null):String = "";
 
-	static function preferredRoot():String
+	/** Android: o app já tem "Acesso a todos os arquivos"? */
+	public static function hasAllFilesAccess():Bool
 	{
 		#if android
-		return Path.addTrailingSlash(Environment.getExternalStorageDirectory()) + Constants.FOLDER_NAME;
+		try
+		{
+			return Environment.isExternalStorageManager();
+		}
+		catch (e:Dynamic)
+		{
+			lastError = 'isExternalStorageManager: $e';
+			return false;
+		}
 		#else
-		return Path.addTrailingSlash(Sys.getCwd()) + Constants.FOLDER_NAME;
+		return true;
 		#end
 	}
 
-	static function fallbackRoot():String
-	{
-		// Pasta do próprio app: sempre tem permissão de escrita.
-		return Path.addTrailingSlash(System.applicationStorageDirectory) + Constants.FOLDER_NAME;
-	}
-
-	/** Pede permissão (Android) e cria a pasta e subpastas. */
-	public static function init():Void
+	/** Android: abre a tela de configurações para conceder o acesso. */
+	public static function requestAllFilesAccess():Void
 	{
 		#if android
 		try
 		{
 			Permissions.requestPermissions(["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]);
 		}
+		catch (e:Dynamic) {}
+
+		try
+		{
+			Settings.requestSetting("MANAGE_APP_ALL_FILES_ACCESS_PERMISSION");
+		}
 		catch (e:Dynamic)
 		{
-			lastError = 'permissão: $e';
+			lastError = 'requestSetting: $e';
 		}
 		#end
+	}
 
-		if (tryCreate(preferredRoot()))
-		{
-			root = preferredRoot();
-			ok = true;
-			return;
-		}
-
-		// O Android novo bloqueia a raiz do armazenamento: usa a pasta do app.
-		if (tryCreate(fallbackRoot()))
-		{
-			root = fallbackRoot();
-			usingFallback = true;
-			ok = true;
-			return;
-		}
-
+	/** Cria a pasta e as subpastas no melhor lugar disponível. */
+	public static function init():Void
+	{
 		ok = false;
+		inMainStorage = false;
+		root = "";
+
+		#if android
+		var storage = Path.addTrailingSlash(Environment.getExternalStorageDirectory());
+
+		if (hasAllFilesAccess() && tryCreate(storage + Constants.FOLDER_NAME))
+		{
+			root = storage + Constants.FOLDER_NAME;
+			inMainStorage = true;
+			ok = true;
+			return;
+		}
+
+		var media = storage + "Android/media/" + Constants.PACKAGE_NAME + "/" + Constants.FOLDER_NAME;
+		if (tryCreate(media))
+		{
+			root = media;
+			ok = true;
+		}
+		#else
+		var path = Path.addTrailingSlash(Sys.getCwd()) + Constants.FOLDER_NAME;
+		if (tryCreate(path))
+		{
+			root = path;
+			inMainStorage = true;
+			ok = true;
+		}
+		#end
 	}
 
 	static function tryCreate(base:String):Bool
 	{
 		try
 		{
-			createDir(base);
+			mkdirs(base);
 			for (sub in Constants.SUBFOLDERS)
-				createDir(Path.addTrailingSlash(base) + sub);
+				mkdirs(Path.addTrailingSlash(base) + sub);
 			return FileSystem.exists(base) && FileSystem.isDirectory(base);
 		}
 		catch (e:Dynamic)
@@ -86,9 +119,20 @@ class StorageUtil
 		}
 	}
 
-	static function createDir(path:String):Void
+	/** Cria a pasta e todas as pastas-pai que faltarem. */
+	static function mkdirs(path:String):Void
 	{
-		if (!FileSystem.exists(path))
-			FileSystem.createDirectory(path);
+		var current = "";
+		for (part in path.split("/"))
+		{
+			if (part == "")
+			{
+				current += "/";
+				continue;
+			}
+			current += (current == "" || current.charAt(current.length - 1) == "/" ? "" : "/") + part;
+			if (!FileSystem.exists(current))
+				FileSystem.createDirectory(current);
+		}
 	}
 }

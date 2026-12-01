@@ -11,6 +11,7 @@
 	<config:android minimum-sdk-version="21" target-sdk-version="34" if="android" />
 	<android permission="android.permission.READ_EXTERNAL_STORAGE" if="android" />
 	<android permission="android.permission.WRITE_EXTERNAL_STORAGE" if="android" />
+	<android permission="android.permission.MANAGE_EXTERNAL_STORAGE" if="android" />
 
 	<set name="BUILD_DIR" value="export" />
 	<source path="source" />
