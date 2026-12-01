@@ -2,3 +2,4 @@ export/
 .vscode/
 *.apk
 *.aab
+.hxcpp_cache/

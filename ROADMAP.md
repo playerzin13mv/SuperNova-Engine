@@ -4,13 +4,14 @@
 
 Objetivo: o jogo abre no celular, cria a pasta e mostra o menu.
 
-- [ ] Projeto Haxe + HaxeFlixel configurado (Project.xml)
-- [ ] Build para Android funcionando
-- [ ] Build automático no GitHub Actions (gera o APK)
+- [x] Projeto Haxe + HaxeFlixel configurado (Project.xml)
+- [x] Build para Android funcionando
+- [x] Build automático no GitHub Actions (gera o APK)
 - [ ] Pedido de permissão de armazenamento
 - [ ] Criação da pasta ".SuperNova Engine" no armazenamento do jogador
 - [ ] Subpastas: mods, exports, controls, logs
-- [ ] Tela inicial (InitState) e menu principal básico
+- [x] Tela inicial (InitState)
+- [ ] Menu principal básico
 - [ ] Sistema de logs simples
 - [ ] README e Roadmap
 
