@@ -5,6 +5,7 @@ import flixel.FlxState;
 import flixel.text.FlxText;
 import flixel.util.FlxTimer;
 import supernova.backend.Logger;
+import supernova.backend.TestMod;
 import supernova.mobile.StorageUtil;
 import supernova.ui.TouchButton;
 
@@ -40,6 +41,7 @@ class InitState extends FlxState
 		StorageUtil.init();
 		Logger.init();
 		Logger.info("InitState aberto");
+		TestMod.install();
 		refresh();
 
 		// Quando o jogador volta da tela de configurações, confere de novo.
@@ -50,6 +52,7 @@ class InitState extends FlxState
 	{
 		StorageUtil.init();
 		Logger.init();
+		TestMod.install();
 		refresh();
 	}
 

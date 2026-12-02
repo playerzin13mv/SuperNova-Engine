@@ -31,6 +31,19 @@ Ao abrir o jogo pela primeira vez, a engine cria a pasta:
 
 O nome da pasta fica em uma constante (Constants.hx), fácil de mudar.
 
+## Mods
+
+Os mods ficam em mods/ dentro da pasta da engine, na estrutura do Psych Engine:
+
+    mods/<nome do mod>/
+      songs/<musica>/Inst.ogg
+      songs/<musica>/Voices.ogg              (opcional)
+      songs/<musica>/Voices-Player.ogg       (opcional)
+      songs/<musica>/Voices-Opponent.ogg     (opcional)
+      data/<musica>/<musica>.json            chart
+
+Na primeira abertura, a engine instala o mod "SuperNova Test" com uma música de teste.
+
 ## Estrutura do projeto
 
     Project.xml              configuração do OpenFL/Lime
@@ -39,7 +52,8 @@ O nome da pasta fica em uma constante (Constants.hx), fácil de mudar.
     source/Main.hx           ponto de entrada
     source/supernova/
       Constants.hx           nome, versão, pastas
-      backend/               Paths, Save, Logger, AudioMode
+      backend/               Logger, Conductor, ChartParser, SongLoader, AudioMode...
+      gameplay/              Note e, em breve, Strum, Character...
       states/                telas (InitState, MenuState...)
       mobile/                StorageUtil, controles de toque
       ui/                    TouchButton e outros componentes

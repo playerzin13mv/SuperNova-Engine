@@ -120,7 +120,7 @@ class StorageUtil
 	}
 
 	/** Cria a pasta e todas as pastas-pai que faltarem. */
-	static function mkdirs(path:String):Void
+	public static function mkdirs(path:String):Void
 	{
 		var current = "";
 		for (part in path.split("/"))

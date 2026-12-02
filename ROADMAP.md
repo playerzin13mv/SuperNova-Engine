@@ -11,13 +11,14 @@ Objetivo: o jogo abre no celular, cria a pasta e mostra o menu.
 - [x] Criação da pasta ".SuperNova Engine" no armazenamento do jogador
 - [x] Subpastas: mods, exports, controls, logs
 - [x] Tela inicial (InitState)
-- [ ] Menu principal básico
-- [ ] Sistema de logs simples
-- [ ] README e Roadmap
+- [x] Menu principal básico
+- [x] Sistema de logs simples
+- [x] README e Roadmap
 
 ## 0.1.0 - Gameplay base
 
-- [ ] Carregar chart e música de uma fase
+- [ ] Carregar chart (formato Psych) e tocar o Inst, com autoplay (em teste)
+- [ ] Mod de teste incluído no jogo (música gerada)
 - [ ] Opções de áudio: só Inst, Inst + Voices, ou Inst + VoicesPlayer + VoicesOpponent
 - [ ] Detectar quais faixas existem na música e liberar só as opções possíveis
 - [ ] Notas, input e sistema de score/rating

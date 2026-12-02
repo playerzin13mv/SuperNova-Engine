@@ -21,8 +21,8 @@ class MainMenuState extends FlxState
 		title.alignment = CENTER;
 		add(title);
 
-		var items:Array<{name:String, msg:String}> = [
-			{name: "Jogar", msg: "Em breve: gameplay (0.1.0)"},
+		var items:Array<{name:String, msg:String, ?go:Void->Void}> = [
+			{name: "Jogar", msg: "", go: () -> FlxG.switchState(() -> new SongSelectState())},
 			{name: "Mods", msg: "Em breve: gerenciador de mods (0.3.0)"},
 			{name: "Controles", msg: "Em breve: Hitbox e botões de seta (0.2.0)"},
 			{name: "Opções", msg: "Em breve: opções de áudio e mais"}
@@ -35,10 +35,14 @@ class MainMenuState extends FlxState
 		{
 			var name = item.name;
 			var msg = item.msg;
+			var go = item.go;
 			var btn = new TouchButton((FlxG.width - w) / 2, y, w, h, name, () ->
 			{
 				Logger.info('Botão: $name');
-				showToast(msg);
+				if (go != null)
+					go();
+				else
+					showToast(msg);
 			});
 			add(btn);
 			y += h + 20;
